@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #667eea, #764ba2);
+    }
+
+    .container {
+      display: flex;
+      width: 800px;
+      height: 500px;
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .left {
+      width: 50%;
+      background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') no-repeat center;
+      background-size: cover;
+    }
+
+    .right {
+      width: 50%;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .input-box {
+      position: relative;
+      margin: 15px 0;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 12px 40px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .input-box i {
+      position: absolute;
+      top: 12px;
+      left: 10px;
+      color: gray;
+    }
+
+    button {
+      padding: 12px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #5a67d8;
+    }
+
+    .extra {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .extra a {
+      text-decoration: none;
+      color: #667eea;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="left"></div>
+
+  <div class="right">
+    <h2>Login</h2>
+
+    <div class="input-box">
+      <i class="fa fa-envelope"></i>
+      <input type="email" id="email" placeholder="Email">
+    </div>
+
+    <div class="input-box">
+      <i class="fa fa-lock"></i>
+      <input type="password" id="password" placeholder="Password">
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <div class="extra">
+      <p>Don't have an account? <a href="#">Register</a></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+async function login() {
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  if (email === "" || password === "") {
+    alert("Please fill all fields");
+    return;
+  }
+
+  try {
+    let response = await fetch("http://localhost:5000/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password
+      })
+    });
+
+    let data = await response.json();
+
+    if (data.message === "Login success") {
+      alert("Login Successful ✅");
+      window.location.href = "home.html";
+    } else {
+      alert("Invalid Email or Password ❌");
+    }
+
+  } catch (error) {
+    alert("Server not running ⚠️");
+    console.log(error);
+  }
+}
+</script>
+
+</body>
+</html>

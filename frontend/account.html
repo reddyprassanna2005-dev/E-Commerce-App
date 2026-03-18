@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Account</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f5f5f5;
+  text-align: center;
+  margin: 0;
+}
+
+.container {
+  background: white;
+  width: 300px;
+  margin: 100px auto;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px;
+}
+
+button {
+  padding: 10px;
+  width: 95%;
+  background: #667eea;
+  color: white;
+  border: none;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h2>My Account 👤</h2>
+
+  <input type="text" id="name" placeholder="Enter Name">
+  <input type="email" id="email" placeholder="Enter Email">
+
+  <button onclick="saveUser()">Save</button>
+</div>
+
+<div class="bottom-nav">
+  <div onclick="goHome()">Home</div>
+  <div onclick="openCart()">Cart</div>
+</div>
+
+<script>
+
+function saveUser(){
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+
+  localStorage.setItem("userName", name);
+  localStorage.setItem("userEmail", email);
+
+  alert("Saved Successfully ✅");
+}
+
+function goHome(){
+  window.location.href = "home.html";
+}
+
+function openCart(){
+  window.location.href = "cart.html";
+}
+
+</script>
+
+</body>
+</html>

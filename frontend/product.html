@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product</title>
+<style>
+body { font-family: Arial; text-align:center; background:#f5f5f5;}
+.box { background:white; padding:20px; width:300px; margin:auto; border-radius:10px;}
+img { width:200px;}
+.price { color:green; font-size:20px;}
+button { padding:10px; margin:5px; background:orange; color:white; border:none;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2 id="name"></h2>
+<img id="image">
+<p class="price" id="price"></p>
+<p id="desc"></p>
+
+<button onclick="goPayment()">Proceed to Payment 💳</button>
+<button onclick="goHome()">⬅ Back</button>
+</div>
+
+<script>
+let params = new URLSearchParams(window.location.search);
+
+let name = params.get("name");
+let img = params.get("img");
+let price = params.get("price");
+let desc = params.get("desc");
+
+document.getElementById("name").innerText = name;
+document.getElementById("image").src = img;
+document.getElementById("price").innerText = "₹ " + price;
+document.getElementById("desc").innerText = desc;
+
+function goHome(){
+  window.location.href="home.html";
+}
+
+function goPayment(){
+  window.location.href = "payment.html" + window.location.search;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f5f5f5;
+}
+
+.header {
+  background: #ef6e7d;
+  color: white;
+  text-align: center;
+  padding: 12px;
+}
+
+.search-bar {
+  background: rgb(2, 2, 2);
+  padding: 10px;
+}
+
+.search-bar input {
+  width: 90%;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #1d1a1a;
+}
+
+.banner img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.section {
+  padding: 10px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding: 10px;
+}
+
+.card {
+  background: rgb(16, 16, 16);
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.buy {
+  background: rgb(227, 67, 163);
+  color: white;
+  padding: 6px;
+  border: none;
+  width: 90%;
+  margin: 5px auto;
+  display: block;
+  border-radius: 5px;
+}
+
+.cart {
+  background: rgb(72, 189, 224);
+  color: white;
+  padding: 6px;
+  border: none;
+  width: 90%;
+  margin: 5px auto;
+  display: block;
+  border-radius: 5px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+}
+
+.bottom-nav div {
+  cursor: pointer;
+}
+
+.bottom-nav div:hover {
+  color: #667eea;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>NXT Cart 🛒</h2>
+  <p>"Shop Smart, Live Better"</p>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search products">
+  <button onclick="searchProduct()">Search</button>
+</div>
+
+<!-- SEARCH RESULTS -->
+<div id="searchResults" class="products"></div>
+
+<div class="banner">
+  <img id="bannerImg" src="https://images.unsplash.com/photo-1607082349566-187342175e2f">
+</div>
+
+<!-- Mobiles -->
+<div class="section">
+<h3>Mobiles</h3>
+<div class="products">
+<div class="card">
+<img src="mob.png">
+<button class="buy" onclick="buyNow(1)">Buy Now</button>
+<button class="cart" onclick="addToCart(1)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="mobi.png">
+<button class="buy" onclick="buyNow(2)">Buy Now</button>
+<button class="cart" onclick="addToCart(2)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="mobile.jpeg">
+<button class="buy" onclick="buyNow(3)">Buy Now</button>
+<button class="cart" onclick="addToCart(3)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Laptops -->
+<div class="section">
+<h3>Laptops</h3>
+<div class="products">
+<div class="card">
+<img src="lap.jpeg">
+<button class="buy" onclick="buyNow(4)">Buy Now</button>
+<button class="cart" onclick="addToCart(4)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="laptop.png">
+<button class="buy" onclick="buyNow(5)">Buy Now</button>
+<button class="cart" onclick="addToCart(5)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="lapu.jpeg">
+<button class="buy" onclick="buyNow(6)">Buy Now</button>
+<button class="cart" onclick="addToCart(6)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Watches -->
+<div class="section">
+<h3>Watches</h3>
+<div class="products">
+<div class="card">
+<img src="watch.png">
+<button class="buy" onclick="buyNow(7)">Buy Now</button>
+<button class="cart" onclick="addToCart(7)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="watches.png">
+<button class="buy" onclick="buyNow(8)">Buy Now</button>
+<button class="cart" onclick="addToCart(8)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="watchu.png">
+<button class="buy" onclick="buyNow(9)">Buy Now</button>
+<button class="cart" onclick="addToCart(9)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Clothes -->
+<div class="section">
+<h3>Clothes</h3>
+<div class="products">
+<div class="card">
+<img src="clo.png">
+<button class="buy" onclick="buyNow(10)">Buy Now</button>
+<button class="cart" onclick="addToCart(10)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="women.png">
+<button class="buy" onclick="buyNow(11)">Buy Now</button>
+<button class="cart" onclick="addToCart(11)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="wo.png">
+<button class="buy" onclick="buyNow(12)">Buy Now</button>
+<button class="cart" onclick="addToCart(12)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+  <div onclick="goHome()">
+    <i class="fa fa-home"></i><br>Home
+  </div>
+
+  <div onclick="goAccount()">
+    <i class="fa fa-user"></i><br>Account
+  </div>
+
+  <div onclick="openCart()">
+    <i class="fa fa-shopping-cart"></i><br>Cart
+  </div>
+</div>
+
+<script>
+
+// SEARCH
+function searchProduct() {
+  let value = document.getElementById("searchInput").value.toLowerCase();
+  let resultDiv = document.getElementById("searchResults");
+
+  resultDiv.innerHTML = "";
+  let found = false;
+
+  for(let id in products){
+    let p = products[id];
+
+    if(p.name.toLowerCase().includes(value)){
+      found = true;
+
+      resultDiv.innerHTML += `
+        <div class="card">
+          <img src="${p.img}">
+          <h4>${p.name}</h4>
+          <p>₹${p.price}</p>
+          <button class="buy" onclick="buyNow(${id})">Buy Now</button>
+          <button class="cart" onclick="addToCart(${id})">Add to Cart</button>
+        </div>
+      `;
+    }
+  }
+
+  if(!found){
+    resultDiv.innerHTML = "<p>No products found 😢</p>";
+  }
+}
+
+// ENTER SEARCH
+document.getElementById("searchInput")
+.addEventListener("keypress", function(e){
+  if(e.key === "Enter"){
+    searchProduct();
+  }
+});
+
+// PRODUCT DATA
+const products = {
+  1:{name:"iPhone", img:"mob.png", price:50000},
+  2:{name:"Samsung", img:"mobi.png", price:30000},
+  3:{name:"Realme", img:"mobile.jpeg", price:20000},
+  4:{name:"HP Laptop", img:"laptop.png", price:60000},
+  5:{name:"Dell Laptop", img:"laptop.png", price:65000},
+  6:{name:"Lenovo Laptop", img:"laptop.png", price:55000},
+  7:{name:"Smart Watch", img:"watch.png", price:3000},
+  8:{name:"Digital Watch", img:"watches.png", price:2000},
+  9:{name:"Classic Watch", img:"watchu.png", price:1500},
+  10:{name:"Men Shirt", img:"clo.png", price:800},
+  11:{name:"Women Dress", img:"women.png", price:1200},
+  12:{name:"Kurti", img:"wo.png", price:900}
+};
+
+// BUY NOW
+function buyNow(id){
+  let p = products[id];
+  window.location.href = `product.html?name=${p.name}&img=${p.img}&price=${p.price}`;
+}
+
+// ADD TO CART
+function addToCart(id){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push(products[id]);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Added to Cart ✅");
+}
+
+// NAVIGATION
+function openCart(){
+  window.location.href = "cart.html";
+}
+
+function goHome(){
+  window.location.href = "home.html";
+}
+
+function goAccount(){
+  window.location.href = "account.html";
+}
+
+// BANNER
+let images = [
+  "https://images.unsplash.com/photo-1607082349566-187342175e2f",
+  "https://images.unsplash.com/photo-1607082350899-7e105aa886ae",
+  "https://images.unsplash.com/photo-1555529771-7888783a18d3"
+];
+
+let index = 0;
+
+setInterval(() => {
+  index = (index + 1) % images.length;
+  document.getElementById("bannerImg").src = images[index];
+}, 3000);
+
+</script>
+
+</body>
+</html>
